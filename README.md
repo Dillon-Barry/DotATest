@@ -69,7 +69,7 @@ kubectl apply -f echo-slam-job.yaml
 Kubernetes can be dry. This makes it **visual**, **tangible**, and **relatable**. You'll never forget what a `Job` does after you've used one to wipe out five enemy heroes.
 
 ## 👏 Inspired By
-- [The $65 Million Echo Slam](https://www.youtube.com/watch?v=3ElXGllTpp0)
+- [The $6 Million Echo Slam](https://www.youtube.com/watch?v=3ElXGllTpp0)
 
 ---
 
