@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: echo-slam
+  namespace: dota-battle
+spec:
+  template:
+    spec:
+      serviceAccountName: echo-controller
+      containers:
+      - name: earthshaker-slam
+        image: bitnami/kubectl:latest
+        command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Detecting enemies..."
+            kubectl get pods -n dota-battle -l team=enemy
+            echo "Executing slam...";
+            echo "🌋 Earthshaker casts ECHO SLAM!!!";
+            kubectl delete pods -n dota-battle -l team=enemy
+            echo "💥 Slam complete."
+      restartPolicy: Never
+  backoffLimit: 1

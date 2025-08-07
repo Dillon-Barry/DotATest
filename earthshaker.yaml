@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: earthshaker
+  namespace: dota-battle
+  labels:
+    hero: earthshaker
+spec:
+  containers:
+  - name: earthshaker
+    image: busybox
+    command: ["sh", "-c", "echo 'Earthshaker is waiting...'; sleep 3600"]

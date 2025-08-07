@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: echo-controller
+  namespace: dota-battle
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: echo-slam-role
+  namespace: dota-battle
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: echo-slam-binding
+  namespace: dota-battle
+subjects:
+- kind: ServiceAccount
+  name: echo-controller
+  namespace: dota-battle
+roleRef:
+  kind: Role
+  name: echo-slam-role
+  apiGroup: rbac.authorization.k8s.io
